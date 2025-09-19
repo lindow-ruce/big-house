@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://blpi7dgjbxhqy"]
+
+[ext_resource type="Texture2D" uid="uid://oe7v35ii8vrs" path="res://deck_builder_tutorial-season-1-starter-project/deck_builder_tutorial-season-1-starter-project/art/tile_0102.png" id="1_5nea4"]
+[ext_resource type="Script" uid="uid://cdo843bc4eh8" path="res://characters/warrior/cards/warrior_blovk.gd" id="2_5nea4"]
+
+[resource]
+script = ExtResource("2_5nea4")
+id = "warrior_block"
+type = 1
+target = 0
+cost = 1
+icon = ExtResource("1_5nea4")
+tooltip_text = ""
+metadata/_custom_type_script = "uid://cuai1f66sxfq8"

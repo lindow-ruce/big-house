@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Stats" load_steps=3 format=3 uid="uid://5csjslgwg13a"]
+
+[ext_resource type="Script" uid="uid://dfx5s3qq10iup" path="res://custom_resources/stats.gd" id="1_4hcxp"]
+[ext_resource type="Texture2D" uid="uid://1u3b3hwqd8yh" path="res://deck_builder_tutorial-season-1-starter-project/deck_builder_tutorial-season-1-starter-project/art/tile_0110.png" id="1_k7a3r"]
+
+[resource]
+script = ExtResource("1_4hcxp")
+max_health = 10
+art = ExtResource("1_k7a3r")
+metadata/_custom_type_script = "uid://dfx5s3qq10iup"

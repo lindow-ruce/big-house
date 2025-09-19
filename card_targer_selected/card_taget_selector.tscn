@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://uxg4pmtbn88y"]
+
+[ext_resource type="PackedScene" uid="uid://dg2ev2qf45dyw" path="res://card_targer_selected/card_arc.tscn" id="1_8o3yx"]
+[ext_resource type="Script" uid="uid://bakygbyda71gd" path="res://card_targer_selected/card_taget_selector.gd" id="1_mw5el"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52d3c"]
+size = Vector2(4, 4)
+
+[node name="CardTagetSelector" type="Node2D"]
+script = ExtResource("1_mw5el")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 4
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_52d3c")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="CardArc" parent="CanvasLayer" instance=ExtResource("1_8o3yx")]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

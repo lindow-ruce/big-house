@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dg2ev2qf45dyw"]
+
+[sub_resource type="Curve" id="Curve_t81bk"]
+_limits = [0.0, 1.0, 0.99, 1.0]
+_data = [Vector2(0.990426, 0.101124), 0.0, 0.0, 0, 0, Vector2(0.997819, 1), 0.0, 0.0, 0, 0, Vector2(0.999521, 0.157303), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="CardArc" type="Line2D"]
+width = 4.0
+width_curve = SubResource("Curve_t81bk")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CharacterStats" load_steps=4 format=3 uid="uid://dv7v670qb2bj0"]
+
+[ext_resource type="Script" uid="uid://do8w76px2wb1h" path="res://custom_resources/charactor_stats.gd" id="1_nliw2"]
+[ext_resource type="Texture2D" uid="uid://bue8imscpldys" path="res://deck_builder_tutorial-season-1-starter-project/deck_builder_tutorial-season-1-starter-project/art/tile_0097.png" id="1_xju84"]
+[ext_resource type="Resource" uid="uid://b1vp4u0buo42e" path="res://characters/warrior/warrior_starting_deck.tres" id="3_wgifn"]
+
+[resource]
+script = ExtResource("1_nliw2")
+starting_deck = ExtResource("3_wgifn")
+cards_per_turn = 4
+max_mana = 3
+max_health = 35
+art = ExtResource("1_xju84")
+metadata/_custom_type_script = "uid://do8w76px2wb1h"

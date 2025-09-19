@@ -1,0 +1,101 @@
+[gd_scene load_steps=12 format=3 uid="uid://cxm2dwvw80pnd"]
+
+[ext_resource type="Theme" uid="uid://mbc4rqlchk3n" path="res://main_theme.tres" id="1_m1ug6"]
+[ext_resource type="Script" uid="uid://7owaagsbcieg" path="res://Scenes/card_ui/card_ui.gd" id="2_ypsf2"]
+[ext_resource type="StyleBox" uid="uid://bikv5sfa4ruwj" path="res://Scenes/card_ui/card_base_style_box_flat.tres" id="3_qc77q"]
+[ext_resource type="Script" uid="uid://nw3f46gf7dpc" path="res://Scenes/card_ui/card_state_machine.gd" id="3_rspb2"]
+[ext_resource type="Texture2D" uid="uid://bfvi02kojsa00" path="res://deck_builder_tutorial-season-1-starter-project/deck_builder_tutorial-season-1-starter-project/art/tile_0103.png" id="4_6v2lc"]
+[ext_resource type="Script" uid="uid://bntpb17uegpr7" path="res://Scenes/card_ui/card_states/card_base_state.gd" id="4_ld0jv"]
+[ext_resource type="Script" uid="uid://bd1a35klj8q1" path="res://Scenes/card_ui/card_states/card_clicked_state.gd" id="5_68a2o"]
+[ext_resource type="Script" uid="uid://qgpuabu28nn4" path="res://Scenes/card_ui/card_states/card_dragging_state.gd" id="6_7aq24"]
+[ext_resource type="Script" uid="uid://d1uv3m1o0qeyb" path="res://Scenes/card_ui/card_states/card_released_state.gd" id="7_qc77q"]
+[ext_resource type="Script" uid="uid://ba3veu5w31y7v" path="res://Scenes/card_ui/card_states/card_aiming_state.gd" id="8_68a2o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1ug6"]
+size = Vector2(25, 30)
+
+[node name="CardUI" type="Control"]
+custom_minimum_size = Vector2(25, 30)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -231.0
+offset_bottom = -114.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_m1ug6")
+script = ExtResource("2_ypsf2")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("3_qc77q")
+
+[node name="Cost" type="Label" parent="."]
+layout_mode = 0
+offset_right = 10.0
+offset_bottom = 10.0
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_6v2lc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DropPointDetector" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DropPointDetector"]
+position = Vector2(12.5, 15)
+shape = SubResource("RectangleShape2D_m1ug6")
+metadata/_edit_lock_ = true
+
+[node name="CardStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_rspb2")
+initial_state = NodePath("CardBaseState")
+
+[node name="CardBaseState" type="Node" parent="CardStateMachine"]
+script = ExtResource("4_ld0jv")
+
+[node name="CardClickedState" type="Node" parent="CardStateMachine"]
+script = ExtResource("5_68a2o")
+state = 1
+
+[node name="CardDraggingState" type="Node" parent="CardStateMachine"]
+script = ExtResource("6_7aq24")
+state = 2
+
+[node name="CardReleasedState" type="Node" parent="CardStateMachine"]
+script = ExtResource("7_qc77q")
+state = 4
+
+[node name="CardAimingState" type="Node" parent="CardStateMachine"]
+script = ExtResource("8_68a2o")
+state = 3
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="area_entered" from="DropPointDetector" to="." method="_on_drop_point_detector_area_entered"]
+[connection signal="area_exited" from="DropPointDetector" to="." method="_on_drop_point_detector_area_exited"]

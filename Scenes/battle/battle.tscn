@@ -1,0 +1,91 @@
+[gd_scene load_steps=15 format=3 uid="uid://dccjf7oeg5v7r"]
+
+[ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://deck_builder_tutorial-season-1-starter-project/deck_builder_tutorial-season-1-starter-project/art/background.png" id="1_b7c46"]
+[ext_resource type="Script" uid="uid://dy3rwxemb7sd0" path="res://Scenes/battle/battle.gd" id="1_xldij"]
+[ext_resource type="PackedScene" uid="uid://bjtf2uxcuqem1" path="res://Scenes/enermy/enermy.tscn" id="2_jjjy4"]
+[ext_resource type="Script" uid="uid://dbce1u585778t" path="res://Scenes/ui/hand.gd" id="2_pav5v"]
+[ext_resource type="Resource" uid="uid://5csjslgwg13a" path="res://enermies/crab/test_enermy.tres" id="3_dv1vr"]
+[ext_resource type="PackedScene" uid="uid://uxg4pmtbn88y" path="res://card_targer_selected/card_taget_selector.tscn" id="3_n8n4j"]
+[ext_resource type="Script" uid="uid://d2fccmpopcbop" path="res://Scenes/ui/battle_ui.gd" id="5_xwsv1"]
+[ext_resource type="Script" uid="uid://wdx381qc85ox" path="res://Scenes/player/player_handler.gd" id="8_8q1pg"]
+[ext_resource type="PackedScene" uid="uid://d0gvkg25hc7dk" path="res://Scenes/player/player.tscn" id="8_u4h1j"]
+[ext_resource type="PackedScene" uid="uid://btn3xwoc2vvby" path="res://Scenes/card_ui/mnana_ui.tscn" id="9_dv1vr"]
+[ext_resource type="Resource" uid="uid://dv7v670qb2bj0" path="res://characters/warrior/warrior.tres" id="9_jjjy4"]
+[ext_resource type="PackedScene" uid="uid://b5t41k88a41mg" path="res://Scenes/ui/tooltip.tscn" id="11_8q1pg"]
+[ext_resource type="Theme" uid="uid://mbc4rqlchk3n" path="res://main_theme.tres" id="13_xwsv1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b7c46"]
+size = Vector2(256, 100)
+
+[node name="Battle" type="Node2D"]
+script = ExtResource("1_xldij")
+char_stats = ExtResource("9_jjjy4")
+metadata/_edit_lock_ = true
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.513233, 0.513233, 0.513233, 1)
+texture = ExtResource("1_b7c46")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="CardDropArea" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CardDropArea"]
+position = Vector2(128, 50)
+shape = SubResource("RectangleShape2D_b7c46")
+metadata/_edit_lock_ = true
+
+[node name="Enermy" parent="." instance=ExtResource("2_jjjy4")]
+position = Vector2(217, 72)
+stats = ExtResource("3_dv1vr")
+
+[node name="Player" parent="." instance=ExtResource("8_u4h1j")]
+position = Vector2(68, 74)
+stats = ExtResource("9_jjjy4")
+
+[node name="CardTagetSelector" parent="." instance=ExtResource("3_n8n4j")]
+
+[node name="PlayerHandler" type="Node" parent="." node_paths=PackedStringArray("hand")]
+script = ExtResource("8_8q1pg")
+hand = NodePath("../BattleUI/Hand")
+
+[node name="BattleUI" type="CanvasLayer" parent="." groups=["ui_layer"]]
+script = ExtResource("5_xwsv1")
+
+[node name="Hand" type="HBoxContainer" parent="BattleUI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = -30.0
+offset_right = 75.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+script = ExtResource("2_pav5v")
+
+[node name="MnanaUI" parent="BattleUI" instance=ExtResource("9_dv1vr")]
+char_stats = ExtResource("9_jjjy4")
+
+[node name="Tooltip" parent="BattleUI" instance=ExtResource("11_8q1pg")]
+offset_top = 12.0
+offset_bottom = 48.0
+
+[node name="EndTurnButton" type="Button" parent="BattleUI"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_top = -20.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("13_xwsv1")
+text = "End Turn"

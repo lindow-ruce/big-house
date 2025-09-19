@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://paj8lp3wum1g"]
+
+[ext_resource type="Texture2D" uid="uid://ck1t4hdip6xrl" path="res://deck_builder_tutorial-season-1-starter-project/deck_builder_tutorial-season-1-starter-project/art/tile_0119.png" id="1_ungqh"]
+[ext_resource type="Script" uid="uid://ds8y8wq0wnj5y" path="res://characters/warrior/cards/warrior_axe_attack.gd" id="2_ungqh"]
+
+[resource]
+script = ExtResource("2_ungqh")
+id = "warrior_axe_attack"
+type = 0
+target = 1
+cost = 1
+icon = ExtResource("1_ungqh")
+tooltip_text = ""
+metadata/_custom_type_script = "uid://cuai1f66sxfq8"

@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://btn3xwoc2vvby"]
+
+[ext_resource type="Theme" uid="uid://mbc4rqlchk3n" path="res://main_theme.tres" id="1_yrjti"]
+[ext_resource type="Script" uid="uid://bdwvs8h1hded7" path="res://Scenes/card_ui/mnana_ui.gd" id="2_u1ht6"]
+
+[node name="MnanaUI" type="Panel"]
+offset_left = 11.0
+offset_top = 116.0
+offset_right = 29.0
+offset_bottom = 134.0
+theme = ExtResource("1_yrjti")
+script = ExtResource("2_u1ht6")
+
+[node name="ManaLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "3/3"
+horizontal_alignment = 1
+vertical_alignment = 1
